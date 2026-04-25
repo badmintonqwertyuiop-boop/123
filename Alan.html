@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🎮 全能工具箱｜20+功能｜6款超好玩游戏 🎮</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:linear-gradient(135deg,#0a0a0a,#1a1a2e);color:#fff;font-family:-apple-system,sans-serif;padding:8px;padding-top:55px;transition:0.3s;}
+body.light{background:linear-gradient(135deg,#f5f7fa,#e4e8f0);color:#1a1a2e;}
+body.light .card{background:rgba(0,0,0,0.05);}
+body.theme-blue{background:linear-gradient(135deg,#0a0a2e,#1a1a5e);}
+body.theme-green{background:linear-gradient(135deg,#0a2e0a,#1a5e1a);}
+body.theme-red{background:linear-gradient(135deg,#2e0a0a,#5e1a1a);}
+body.theme-purple{background:linear-gradient(135deg,#2e0a2e,#5e1a5e);}
+body.large-text{font-size:1.1rem;}
+.top-bar{position:fixed;top:0;left:0;right:0;background:rgba(0,0,0,0.95);backdrop-filter:blur(12px);padding:6px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;z-index:100;}
+.top-btn{padding:4px 8px;font-size:0.55rem;border:none;border-radius:20px;background:#667eea;color:#fff;cursor:pointer;}
+.container{max-width:100%;margin:0 auto;}
+.mode-content{display:none;}
+.mode-content.active{display:block;}
+.card{background:rgba(255,255,255,0.08);border-radius:16px;padding:10px;margin-bottom:10px;}
+.card h3{font-size:0.85rem;margin-bottom:8px;border-left:3px solid #ffd700;padding-left:8px;}
+.btn{background:#667eea;border:none;padding:4px 8px;border-radius:20px;color:#fff;cursor:pointer;margin:2px;font-size:0.6rem;}
+.btn-gold{background:#ffd700;color:#1a1a2e;}
+.input{background:rgba(255,255,255,0.15);border:none;padding:4px 8px;border-radius:20px;color:#fff;margin:2px;font-size:0.6rem;width:100%;}
+.flex{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.result{margin-top:6px;padding:6px;background:rgba(0,0,0,0.3);border-radius:10px;font-size:0.65rem;text-align:center;}
+.game-canvas{background:#1a1a2e;border-radius:16px;display:block;margin:0 auto;cursor:pointer;width:100%;height:auto;}
+.game-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;justify-content:center;}
+.game-item{background:rgba(255,215,0,0.25);padding:6px 12px;border-radius:30px;font-size:0.6rem;cursor:pointer;text-align:center;}
+.game-item:active{background:rgba(255,215,0,0.5);transform:scale(0.96);}
+.chat-area{height:180px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:12px;padding:8px;margin-bottom:8px;font-size:0.65rem;}
+.iframe-box{width:100%;height:400px;border:none;border-radius:12px;background:#fff;}
+.iframe-bili{width:100%;height:500px;border:none;border-radius:12px;background:#fff;}
+.rubik-cube{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0;}
+.face-group{text-align:center;}
+.face-label{font-size:9px;opacity:0.7;}
+.face-row{display:flex;gap:1px;margin-bottom:1px;}
+.sticker{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;}
+.music-player{background:rgba(0,0,0,0.4);border-radius:16px;padding:10px;text-align:center;}
+.music-controls{display:flex;justify-content:center;gap:12px;margin:8px 0;}
+.music-btn{background:#667eea;border:none;width:40px;height:40px;border-radius:50%;font-size:0.9rem;cursor:pointer;}
+.playlist{max-height:150px;overflow-y:auto;margin-top:8px;text-align:left;}
+.playlist-item{padding:4px;border-bottom:1px solid rgba(255,255,255,0.1);cursor:pointer;font-size:0.55rem;}
+@media (max-width:600px){.top-btn{padding:3px 5px;font-size:0.5rem;}.sticker{width:25px;height:25px;font-size:10px;}.iframe-box{height:300px;}.iframe-bili{height:350px;}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<button class="top-btn" id="gameBtn">🎮遊戲</button>
+<button class="top-btn" id="cubeBtn">🧩魔方</button>
+<button class="top-btn" id="musicBtn">🎵音樂</button>
+<button class="top-btn" id="biliBtn">🎬B站</button>
+<button class="top-btn" id="wikiBtn">📖維基</button>
+<button class="top-btn" id="baiduBtn">🔍百度</button>
+<button class="top-btn" id="aiBtn">🤖AI</button>
+<button class="top-btn" id="transBtn">🌐翻譯</button>
+<button class="top-btn" id="foodBtn">🍔美食</button>
+<button class="top-btn" id="settingsBtn">⚙️設定</button>
+</div>
+<div class="container">
+
+<!-- 6款超好玩游戏 -->
+<div class="mode-content" id="gameContent">
+<div class="card">
+<h3>🎮 6款超好玩游戏</h3>
+<div class="game-list">
+<div class="game-item" data-game="brick">🪀 弹球打砖块</div>
+<div class="game-item" data-game="alien">🔫 打外星人</div>
+<div class="game-item" data-game="catch">🍕 接食物</div>
+<div class="game-item" data-game="puzzle">🧩 拼图</div>
+<div class="game-item" data-game="racing">🏎️ 赛车躲避</div>
+<div class="game-item" data-game="rhythm">🎵 节奏点按</div>
+</div>
+<canvas id="gameCanvas" width="350" height="400" class="game-canvas" style="max-width:350px;"></canvas>
+<div id="gameScore" class="result" style="font-size:1rem; font-weight:bold; color:#ffd700;">⭐ 得分: 0</div>
+<div id="gameStatus" class="result">👆 点击上方游戏开始！</div>
+<button class="btn" id="resetGameBtn">🔄 重玩</button>
+</div>
+</div>
+
+<!-- 魔方 -->
+<div class="mode-content" id="cubeContent">
+<div class="card"><h3>🧩 魔方模拟器</h3><div class="rubik-cube" id="cubeDisplay"></div><div class="flex"><button class="btn" id="scrambleBtn">🎲打乱</button><button class="btn" id="resetCubeBtn">🔄重置</button></div><div class="timer" id="timerDisplay" style="font-size:1rem;font-family:monospace;text-align:center;margin:6px 0;">00:00.00</div><div class="flex"><button class="btn" id="startTimerBtn">▶开始</button><button class="btn" id="stopTimerBtn">⏸停止</button><button class="btn" id="resetTimerBtn">🔄归零</button></div><div class="result" id="scrambleFormula"></div><div class="result">📖 公式：R U R' U'</div></div></div>
+
+<!-- 100首音乐 -->
+<div class="mode-content" id="musicContent">
+<div class="card"><h3>🎵 100首音乐播放器</h3><div class="music-player"><div class="music-title" id="nowPlaying">未播放</div><audio id="audioPlayer"></audio><div class="music-controls"><button class="music-btn" id="prevBtn">⏮</button><button class="music-btn" id="playPauseBtn">▶</button><button class="music-btn" id="nextBtn">⏭</button><button class="music-btn" id="shuffleBtn">🔀</button></div><div class="flex"><input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5" style="width:100px;"><span>音量</span></div><div class="playlist" id="playlist"></div></div></div></div>
+
+<!-- B站 -->
+<div class="mode-content" id="biliContent"><div class="card"><h3>🎬 B站行动版</h3><div class="flex"><input class="input" id="biliKeyword" placeholder="关键字" value="魔方教学"><button class="btn" id="searchBiliBtn">🔍搜寻</button><button class="btn" id="biliHomeBtn">🏠首页</button></div><iframe id="biliIframe" class="iframe-bili" src="https://search.bilibili.com/all?keyword=%E9%AD%94%E6%96%B9%E6%95%99%E5%AD%A6"></iframe></div></div>
+
+<!-- 维基百科 -->
+<div class="mode-content" id="wikiContent"><div class="card"><h3>📖 维基百科</h3><div class="flex"><input class="input" id="wikiKeyword" value="魔方"><button class="btn" id="wikiSearchBtn">🔍搜寻</button></div><iframe id="wikiIframe" class="iframe-box" src="https://zh.m.wikipedia.org/wiki/%E9%AD%94%E6%96%B9"></iframe></div></div>
+
+<!-- 百度 -->
+<div class="mode-content" id="baiduContent"><div class="card"><h3>🔍 百度搜寻</h3><div class="flex"><input class="input" id="baiduKeyword" value="魔方"><button class="btn" id="baiduSearchBtn">🔍搜寻</button></div><iframe id="baiduIframe" class="iframe-box" src="https://m.baidu.com/s?word=魔方"></iframe></div></div>
+
+<!-- AI助手 -->
+<div class="mode-content" id="aiContent"><div class="card"><h3>🤖 AI助手</h3><div id="chatMessages" class="chat-area"></div><div class="flex"><input class="input" id="chatInput"><button class="btn" id="sendChatBtn">发送</button></div></div></div>
+
+<!-- 翻译 -->
+<div class="mode-content" id="transContent"><div class="card"><h3>🌐 翻译</h3><div class="flex"><select id="transFrom"><option value="zh">中文</option><option value="en">英文</option></select><span>→</span><select id="transTo"><option value="en">英文</option><option value="zh">中文</option></select></div><textarea id="transInput" rows="2" class="input" placeholder="输入文字..."></textarea><button class="btn btn-gold" id="transBtnGo">翻译</button><div id="transResult" class="result"></div></div></div>
+
+<!-- 美食 -->
+<div class="mode-content" id="foodContent"><div class="card"><h3>🍔 美食推荐</h3><div class="flex"><button class="btn" id="foodRandomBtn">随机</button><button class="btn" id="foodBreakfastBtn">早餐</button><button class="btn" id="foodLunchBtn">午餐</button><button class="btn" id="foodDinnerBtn">晚餐</button></div><div class="result" id="foodResult">点击按钮</div></div></div>
+
+<!-- 设定 -->
+<div class="mode-content" id="settingsContent">
+<div class="card"><h3>🎨 主题颜色</h3><div class="flex"><button class="btn" data-theme="default">预设</button><button class="btn" data-theme="blue">🔵蓝色</button><button class="btn" data-theme="green">🟢绿色</button><button class="btn" data-theme="red">🔴红色</button><button class="btn" data-theme="purple">🟣紫色</button></div></div>
+<div class="card"><h3>🌙 显示模式</h3><div class="flex"><button class="btn" id="darkModeBtn">🌙深色</button><button class="btn" id="lightModeBtn">☀️浅色</button></div></div>
+<div class="card"><h3>🔤 文字大小</h3><div class="flex"><button class="btn" id="normalTextBtn">正常</button><button class="btn" id="largeTextBtn">放大</button></div></div>
+<div class="card"><h3>🔊 音效</h3><div class="flex"><button class="btn" id="soundOnBtn">🔊开启</button><button class="btn" id="soundOffBtn">🔇关闭</button></div><div id="soundStatus" class="result">🔊 音效已开启</div></div>
+</div>
+
+</div>
+<script>
+// 模式切换
+const modes=['game','cube','music','bili','wiki','baidu','ai','trans','food','settings'];
+modes.forEach(m=>{document.getElementById(`${m}Btn`).onclick=()=>{document.querySelectorAll('.mode-content').forEach(el=>el.classList.remove('active'));document.getElementById(`${m}Content`).classList.add('active');};});
+document.getElementById('gameContent').classList.add('active');
+
+// 音效
+let soundEnabled=true;
+function playSound(){if(soundEnabled)try{new Audio().play();}catch(e){}}
+
+// ========== 魔方核心 ==========
+const ce=['⬜','🟨','🟥','🟧','🟦','🟩'],bc=['#fff','#ffd700','#ff4757','#ffa502','#1e90ff','#2ed573'];
+let cs={U:Array(9).fill(0),D:Array(9).fill(1),F:Array(9).fill(2),B:Array(9).fill(3),L:Array(9).fill(4),R:Array(9).fill(5)};
+function rc(){let c=document.getElementById('cubeDisplay');if(!c)return;c.innerHTML='';let o=['U','L','F','R','B','D'],lbl=['上','左','前','右','後','下'];for(let i=0;i<o.length;i++){let g=document.createElement('div');g.className='face-group';let lb=document.createElement('div');lb.className='face-label';lb.textContent=lbl[i];g.appendChild(lb);let s=cs[o[i]];for(let r=0;r<3;r++){let row=document.createElement('div');row.className='face-row';for(let c2=0;c2<3;c2++){let st=document.createElement('div');st.className='sticker';let idx=r*3+c2;st.style.backgroundColor=bc[s[idx]];st.textContent=ce[s[idx]];row.appendChild(st);}g.appendChild(row);}c.appendChild(g);}}
+function rf(f,cw){let s=cs[f],n=[...s];if(cw){n[0]=s[6];n[1]=s[3];n[2]=s[0];n[3]=s[7];n[4]=s[4];n[5]=s[1];n[6]=s[8];n[7]=s[5];n[8]=s[2];}else{n[0]=s[2];n[1]=s[5];n[2]=s[8];n[3]=s[1];n[4]=s[4];n[5]=s[7];n[6]=s[0];n[7]=s[3];n[8]=s[6];}cs[f]=n;}
+function ra(f,cw){
+if(f==='U'){let t=[...cs.F.slice(0,3)];if(cw){cs.F[0]=cs.R[0];cs.F[1]=cs.R[1];cs.F[2]=cs.R[2];cs.R[0]=cs.B[0];cs.R[1]=cs.B[1];cs.R[2]=cs.B[2];cs.B[0]=cs.L[0];cs.B[1]=cs.L[1];cs.B[2]=cs.L[2];cs.L[0]=t[0];cs.L[1]=t[1];cs.L[2]=t[2];}else{cs.F[0]=cs.L[0];cs.F[1]=cs.L[1];cs.F[2]=cs.L[2];cs.L[0]=cs.B[0];cs.L[1]=cs.B[1];cs.L[2]=cs.B[2];cs.B[0]=cs.R[0];cs.B[1]=cs.R[1];cs.B[2]=cs.R[2];cs.R[0]=t[0];cs.R[1]=t[1];cs.R[2]=t[2];}}
+else if(f==='D'){let t=[...cs.F.slice(6,9)];if(cw){cs.F[6]=cs.L[6];cs.F[7]=cs.L[7];cs.F[8]=cs.L[8];cs.L[6]=cs.B[6];cs.L[7]=cs.B[7];cs.L[8]=cs.B[8];cs.B[6]=cs.R[6];cs.B[7]=cs.R[7];cs.B[8]=cs.R[8];cs.R[6]=t[0];cs.R[7]=t[1];cs.R[8]=t[2];}else{cs.F[6]=cs.R[6];cs.F[7]=cs.R[7];cs.F[8]=cs.R[8];cs.R[6]=cs.B[6];cs.R[7]=cs.B[7];cs.R[8]=cs.B[8];cs.B[6]=cs.L[6];cs.B[7]=cs.L[7];cs.B[8]=cs.L[8];cs.L[6]=t[0];cs.L[7]=t[1];cs.L[8]=t[2];}}
+else if(f==='F'){let t=[...cs.U.slice(6,9)];if(cw){cs.U[6]=cs.L[8];cs.U[7]=cs.L[5];cs.U[8]=cs.L[2];cs.L[2]=cs.D[2];cs.L[5]=cs.D[1];cs.L[8]=cs.D[0];cs.D[0]=cs.R[0];cs.D[1]=cs.R[3];cs.D[2]=cs.R[6];cs.R[0]=t[0];cs.R[3]=t[1];cs.R[6]=t[2];}else{cs.U[6]=cs.R[0];cs.U[7]=cs.R[3];cs.U[8]=cs.R[6];cs.R[0]=cs.D[0];cs.R[3]=cs.D[1];cs.R[6]=cs.D[2];cs.D[0]=cs.L[8];cs.D[1]=cs.L[5];cs.D[2]=cs.L[2];cs.L[2]=t[2];cs.L[5]=t[1];cs.L[8]=t[0];}}
+else if(f==='B'){let t=[...cs.U.slice(0,3)];if(cw){cs.U[0]=cs.R[2];cs.U[1]=cs.R[5];cs.U[2]=cs.R[8];cs.R[2]=cs.D[8];cs.R[5]=cs.D[7];cs.R[8]=cs.D[6];cs.D[6]=cs.L[0];cs.D[7]=cs.L[3];cs.D[8]=cs.L[6];cs.L[0]=t[2];cs.L[3]=t[1];cs.L[6]=t[0];}else{cs.U[0]=cs.L[6];cs.U[1]=cs.L[3];cs.U[2]=cs.L[0];cs.L[0]=cs.D[6];cs.L[3]=cs.D[7];cs.L[6]=cs.D[8];cs.D[6]=cs.R[8];cs.D[7]=cs.R[5];cs.D[8]=cs.R[2];cs.R[2]=t[0];cs.R[5]=t[1];cs.R[8]=t[2];}}
+else if(f==='L'){let t=[cs.U[0],cs.U[3],cs.U[6]];if(cw){cs.U[0]=cs.B[8];cs.U[3]=cs.B[5];cs.U[6]=cs.B[2];cs.B[2]=cs.D[0];cs.B[5]=cs.D[3];cs.B[8]=cs.D[6];cs.D[0]=cs.F[0];cs.D[3]=cs.F[3];cs.D[6]=cs.F[6];cs.F[0]=t[0];cs.F[3]=t[1];cs.F[6]=t[2];}else{cs.U[0]=cs.F[0];cs.U[3]=cs.F[3];cs.U[6]=cs.F[6];cs.F[0]=cs.D[0];cs.F[3]=cs.D[3];cs.F[6]=cs.D[6];cs.D[0]=cs.B[2];cs.D[3]=cs.B[5];cs.D[6]=cs.B[8];cs.B[2]=t[2];cs.B[5]=t[1];cs.B[8]=t[0];}}
+else if(f==='R'){let t=[cs.U[2],cs.U[5],cs.U[8]];if(cw){cs.U[2]=cs.F[2];cs.U[5]=cs.F[5];cs.U[8]=cs.F[8];cs.F[2]=cs.D[2];cs.F[5]=cs.D[5];cs.F[8]=cs.D[8];cs.D[2]=cs.B[6];cs.D[5]=cs.B[3];cs.D[8]=cs.B[0];cs.B[0]=t[2];cs.B[3]=t[1];cs.B[6]=t[0];}else{cs.U[2]=cs.B[6];cs.U[5]=cs.B[3];cs.U[8]=cs.B[0];cs.B[0]=cs.D[8];cs.B[3]=cs.D[5];cs.B[6]=cs.D[2];cs.D[2]=cs.F[2];cs.D[5]=cs.F[5];cs.D[8]=cs.F[8];cs.F[2]=t[0];cs.F[5]=t[1];cs.F[8]=t[2];}}
+}
+function am(m){let f=m[0],p=m.includes("'"),d=m.includes("2"),t=d?2:(p?3:1);for(let i=0;i<t;i++){if(f==='U'){rf('U',true);ra('U',true);}else if(f==='D'){rf('D',true);ra('D',true);}else if(f==='F'){rf('F',true);ra('F',true);}else if(f==='B'){rf('B',true);ra('B',true);}else if(f==='L'){rf('L',true);ra('L',true);}else if(f==='R'){rf('R',true);ra('R',true);}}rc();}
+function rs(){let ms=['U',"U'",'U2','D',"D'",'D2','F',"F'",'F2','B',"B'",'B2','L',"L'",'L2','R',"R'",'R2'];let s=[];for(let i=0;i<20;i++){let m=ms[Math.floor(Math.random()*ms.length)];s.push(m);am(m);}document.getElementById('scrambleFormula').innerHTML=s.join('·');}
+let ti=null,tr=false,el=0;
+function fm(ms){let s=Math.floor(ms/1000);let c=Math.floor((ms%1000)/10);return `${s}.${c.toString().padStart(2,'0')}`;}
+function ut(){document.getElementById('timerDisplay').innerHTML=fm(el);}
+document.getElementById('startTimerBtn').onclick=()=>{if(tr)return;tr=true;let st=Date.now()-el;ti=setInterval(()=>{el=Date.now()-st;ut();},10);};
+document.getElementById('stopTimerBtn').onclick=()=>{if(ti)clearInterval(ti);tr=false;};
+document.getElementById('resetTimerBtn').onclick=()=>{if(ti)clearInterval(ti);tr=false;el=0;ut();};
+document.getElementById('scrambleBtn').onclick=()=>{rs();};
+document.getElementById('resetCubeBtn').onclick=()=>{cs={U:Array(9).fill(0),D:Array(9).fill(1),F:Array(9).fill(2),B:Array(9).fill(3),L:Array(9).fill(4),R:Array(9).fill(5)};rc();rs();};
+rc();rs();
+
+// ========== 100首音乐 ==========
+let songs=[];for(let i=1;i<=100;i++){songs.push({title:`音乐 ${i}`,url:`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${((i-1)%35)+1}.mp3`});}
+let curSong=0,isShuffle=false,filtered=[...songs];
+const ap=document.getElementById('audioPlayer');
+function loadSong(i){if(filtered.length===0)return;curSong=i%filtered.length;let s=filtered[curSong];ap.src=s.url;document.getElementById('nowPlaying').innerHTML=s.title;ap.load();renderPlaylist();}
+function renderPlaylist(){let div=document.getElementById('playlist');div.innerHTML='';filtered.forEach((s,i)=>{let item=document.createElement('div');item.className='playlist-item';if(i===curSong)item.style.background='rgba(255,215,0,0.2)';item.innerHTML=`${i+1}. ${s.title}`;item.onclick=()=>{loadSong(i);ap.play();document.getElementById('playPauseBtn').innerHTML='⏸';};div.appendChild(item);});}
+document.getElementById('playPauseBtn').onclick=()=>{if(ap.paused){ap.play();document.getElementById('playPauseBtn').innerHTML='⏸';}else{ap.pause();document.getElementById('playPauseBtn').innerHTML='▶';}};
+document.getElementById('nextBtn').onclick=()=>{let n=isShuffle?Math.floor(Math.random()*filtered.length):(curSong+1)%filtered.length;loadSong(n);ap.play();document.getElementById('playPauseBtn').innerHTML='⏸';};
+document.getElementById('prevBtn').onclick=()=>{let p=isShuffle?Math.floor(Math.random()*filtered.length):(curSong-1+filtered.length)%filtered.length;loadSong(p);ap.play();document.getElementById('playPauseBtn').innerHTML='⏸';};
+document.getElementById('shuffleBtn').onclick=()=>{isShuffle=!isShuffle;document.getElementById('shuffleBtn').style.background=isShuffle?'#ffd700':'#667eea';};
+document.getElementById('volumeSlider').oninput=()=>ap.volume=document.getElementById('volumeSlider').value;
+loadSong(0);ap.volume=0.5;
+
+// ========== 游戏 ==========
+let canvas=document.getElementById('gameCanvas');
+let ctx=canvas.getContext('2d');
+let currentGame='brick';
+let gameScore=0;
+let gameRunning=true;
+let animId=null;
+canvas.width=350;
+canvas.height=400;
+
+function updateGameScore(){document.getElementById('gameScore').innerHTML=`⭐ 得分: ${gameScore}`;}
+function stopAnim(){if(animId)cancelAnimationFrame(animId);animId=null;}
+
+// 1. 弹球打砖块
+let brickBallX,brickBallY,brickBallDX,brickBallDY,brickPaddleX,brickScore,bricks=[];
+function initBrick(){
+brickBallX=175,brickBallY=350,brickBallDX=2,brickBallDY=-2.5,brickPaddleX=140,brickScore=0,gameScore=0;
+bricks=[];for(let i=0;i<5;i++){bricks[i]=[];for(let j=0;j<8;j++)bricks[i][j]=1;}
+updateGameScore();document.getElementById('gameStatus').innerHTML='🪀 手指拖曳板子反弹球！';
+if(animId)cancelAnimationFrame(animId);
+animId=requestAnimationFrame(drawBrick);
+}
+function drawBrick(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#ffd700';
+for(let i=0;i<5;i++)for(let j=0;j<8;j++)if(bricks[i][j])ctx.fillRect(j*42+10,i*20+10,38,16);
+ctx.fillStyle='#fff';ctx.fillRect(brickPaddleX,375,70,10);
+ctx.fillStyle='#ff4757';ctx.fillRect(brickBallX,brickBallY,10,10);
+brickBallX+=brickBallDX;brickBallY+=brickBallDY;
+if(brickBallX<0||brickBallX>340)brickBallDX=-brickBallDX;
+if(brickBallY<0)brickBallDY=-brickBallDY;
+if(brickBallY>365&&brickBallX>brickPaddleX-10&&brickBallX<brickPaddleX+80)brickBallDY=-brickBallDY;
+for(let i=0;i<5;i++)for(let j=0;j<8;j++)if(bricks[i][j]&&brickBallX>j*42+10&&brickBallX<j*42+48&&brickBallY>i*20+10&&brickBallY<i*20+26){bricks[i][j]=0;brickScore+=10;gameScore=brickScore;updateGameScore();brickBallDY=-brickBallDY;}
+if(brickBallY>400){gameRunning=false;document.getElementById('gameStatus').innerHTML='💀游戏结束！点重玩';}
+ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(`得分:${brickScore}`,10,30);
+if(gameRunning)animId=requestAnimationFrame(drawBrick);
+}
+function handleBrickMove(e){
+let rect=canvas.getBoundingClientRect();
+let scaleX=canvas.width/rect.width;
+let x=(e.clientX-rect.left)*scaleX;
+brickPaddleX=Math.min(280,Math.max(0,x-35));
+}
+
+// 2. 打外星人
+let aliens=[],alienScore=0;
+function initAlien(){
+aliens=[];alienScore=0;gameScore=0;updateGameScore();
+for(let i=0;i<6;i++)aliens.push({x:Math.random()*(canvas.width-60)+30,y:Math.random()*200+50,r:20});
+document.getElementById('gameStatus').innerHTML='🔫 点击外星人射击！别点自己人';
+if(animId)cancelAnimationFrame(animId);
+animId=requestAnimationFrame(drawAlien);
+}
+function drawAlien(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+for(let a of aliens){
+ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+ctx.fillStyle='#2ed573';ctx.fill();
+ctx.fillStyle='#000';ctx.beginPath();ctx.arc(a.x-8,a.y-5,3,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(a.x+8,a.y-5,3,0,Math.PI*2);ctx.fill();
+}
+ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(`得分:${alienScore}`,10,30);
+animId=requestAnimationFrame(drawAlien);
+}
+function handleAlienClick(e){
+let rect=canvas.getBoundingClientRect();
+let scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;
+let mx=(e.clientX-rect.left)*scaleX,my=(e.clientY-rect.top)*scaleY;
+for(let i=0;i<aliens.length;i++){
+let dx=mx-aliens[i].x,dy=my-aliens[i].y;
+if(Math.sqrt(dx*dx+dy*dy)<aliens[i].r){
+aliens.splice(i,1);alienScore+=10;gameScore=alienScore;updateGameScore();
+document.getElementById('gameStatus').innerHTML='🔫 命中外星人！+10分';
+if(aliens.length===0){
+for(let i=0;i<8;i++)aliens.push({x:Math.random()*(canvas.width-60)+30,y:Math.random()*200+50,r:20});
+}
+break;
+}
+}
+}
+
+// 3. 接食物
+let foodX,foodY,foodScore,paddleX;
+function initCatch(){
+foodX=Math.random()*(canvas.width-30)+15,foodY=20,foodScore=0,gameScore=0,paddleX=150;
+updateGameScore();document.getElementById('gameStatus').innerHTML='🍕 左右拖曳板子接住食物！';
+if(animId)cancelAnimationFrame(animId);
+animId=requestAnimationFrame(drawCatch);
+}
+function drawCatch(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#ffd700';ctx.fillRect(paddleX,370,80,12);
+ctx.fillStyle='#ffa502';ctx.beginPath();ctx.arc(foodX,foodY,10,0,Math.PI*2);ctx.fill();
+foodY+=3;
+if(foodY>370&&foodX>paddleX-10&&foodX<paddleX+90){foodScore+=10;gameScore=foodScore;updateGameScore();foodX=Math.random()*(canvas.width-30)+15;foodY=20;}
+if(foodY>400){foodX=Math.random()*(canvas.width-30)+15;foodY=20;}
+ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(`得分:${foodScore}`,10,30);
+animId=requestAnimationFrame(drawCatch);
+}
+function handleCatchMove(e){
+let rect=canvas.getBoundingClientRect();
+let scaleX=canvas.width/rect.width;
+let x=(e.clientX-rect.left)*scaleX;
+paddleX=Math.min(270,Math.max(0,x-40));
+}
+
+// 4. 拼图
+let puzzlePieces=[],puzzleCompleted=[],puzzleOrder=[];
+function initPuzzle(){
+puzzlePieces=['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨'];
+puzzleOrder=[...puzzlePieces];
+for(let i=puzzleOrder.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[puzzleOrder[i],puzzleOrder[j]]=[puzzleOrder[j],puzzleOrder[i]];}
+puzzleCompleted=Array(9).fill(false);
+gameScore=0;updateGameScore();document.getElementById('gameStatus').innerHTML='🧩 点击碎片放到正确位置！';
+if(animId)cancelAnimationFrame(animId);
+drawPuzzle();
+}
+function drawPuzzle(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+let size=90;
+for(let i=0;i<9;i++){
+let x=(i%3)*size+20,y=Math.floor(i/3)*size+60;
+ctx.fillStyle='#444';ctx.fillRect(x,y,size-5,size-5);
+if(puzzleCompleted[i]){ctx.fillStyle='#ffd700';ctx.fillRect(x,y,size-5,size-5);ctx.fillStyle='#000';ctx.font='40px sans-serif';ctx.fillText(puzzlePieces[i],x+25,y+55);}
+}
+for(let i=0;i<puzzleOrder.length;i++){
+if(!puzzleCompleted[i]){
+let x=20+(i%3)*size,y=280+Math.floor(i/3)*size;
+ctx.fillStyle='#667eea';ctx.fillRect(x,y,size-5,size-5);
+ctx.fillStyle='#fff';ctx.font='35px sans-serif';ctx.fillText(puzzleOrder[i],x+25,y+45);
+}
+}
+}
+function handlePuzzleClick(e){
+let rect=canvas.getBoundingClientRect();
+let scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;
+let mx=(e.clientX-rect.left)*scaleX,my=(e.clientY-rect.top)*scaleY;
+let size=90;
+for(let i=0;i<puzzleOrder.length;i++){
+if(!puzzleCompleted[i]){
+let x=20+(i%3)*size,y=280+Math.floor(i/3)*size;
+if(mx>x&&mx<x+size-5&&my>y&&my<y+size-5){
+let targetIdx=puzzlePieces.indexOf(puzzleOrder[i]);
+if(!puzzleCompleted[targetIdx]){
+puzzleCompleted[targetIdx]=true;
+gameScore+=10;
+updateGameScore();
+document.getElementById('gameStatus').innerHTML='✅ 拼对了！+10分';
+drawPuzzle();
+break;
+}
+}
+}
+}
+}
+
+// 5. 赛车躲避
+let carX,enemies=[],raceScore;
+function initRacing(){
+carX=150;enemies=[];raceScore=0;gameScore=0;updateGameScore();
+document.getElementById('gameStatus').innerHTML='🏎️ 点左边/右边躲避车辆！';
+if(animId)cancelAnimationFrame(animId);
+animId=requestAnimationFrame(drawRacing);
+}
+function drawRacing(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+for(let i=0;i<3;i++){ctx.fillStyle='#555';ctx.fillRect(50+ i*120,0,10,canvas.height);}
+ctx.fillStyle='#ffd700';ctx.fillRect(carX,350,40,40);
+if(enemies.length===0||enemies[enemies.length-1].y>100){
+enemies.push({x:50+Math.floor(Math.random()*3)*120,y:0,w:40,h:40});
+}
+for(let i=0;i<enemies.length;i++){
+enemies[i].y+=4;
+ctx.fillStyle='#ff4757';ctx.fillRect(enemies[i].x,enemies[i].y,enemies[i].w,enemies[i].h);
+if(enemies[i].y>400){enemies.splice(i,1);raceScore+=10;gameScore=raceScore;updateGameScore();i--;}
+if(enemies[i]&&Math.abs(enemies[i].x-carX)<40&&enemies[i].y+40>350){gameRunning=false;document.getElementById('gameStatus').innerHTML='💀撞车了！点重玩';}
+}
+ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(`得分:${raceScore}`,10,30);
+if(gameRunning)animId=requestAnimationFrame(drawRacing);
+}
+function handleRacingLeft(){carX=Math.max(50,carX-120);}
+function handleRacingRight(){carX=Math.min(170,carX+120);}
+
+// 6. 节奏点按
+let rhythmCircles=[],rhythmScore;
+function initRhythm(){
+rhythmCircles=[];rhythmScore=0;gameScore=0;updateGameScore();
+document.getElementById('gameStatus').innerHTML='🎵 按节奏点击圆圈！';
+if(animId)cancelAnimationFrame(animId);
+animId=requestAnimationFrame(drawRhythm);
+setInterval(()=>{
+if(currentGame==='rhythm'&&rhythmCircles.length<5){
+rhythmCircles.push({x:Math.random()*(canvas.width-60)+30,y:0,r:20});
+}
+},800);
+}
+function drawRhythm(){
+ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+for(let i=0;i<rhythmCircles.length;i++){
+rhythmCircles[i].y+=3;
+ctx.beginPath();ctx.arc(rhythmCircles[i].x,rhythmCircles[i].y,rhythmCircles[i].r,0,Math.PI*2);
+ctx.fillStyle='#ffd700';ctx.fill();
+if(rhythmCircles[i].y>400){rhythmCircles.splice(i,1);i--;}
+}
+ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(`得分:${rhythmScore}`,10,30);
+animId=requestAnimationFrame(drawRhythm);
+}
+function handleRhythmClick(e){
+let rect=canvas.getBoundingClientRect();
+let scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;
+let mx=(e.clientX-rect.left)*scaleX,my=(e.clientY-rect.top)*scaleY;
+for(let i=0;i<rhythmCircles.length;i++){
+let dx=mx-rhythmCircles[i].x,dy=my-rhythmCircles[i].y;
+if(Math.sqrt(dx*dx+dy*dy)<rhythmCircles[i].r){
+rhythmCircles.splice(i,1);rhythmScore+=10;gameScore=rhythmScore;updateGameScore();
+document.getElementById('gameStatus').innerHTML='🎵 完美节奏！+10分';
+break;
+}
+}
+}
+
+// 游戏切换
+function switchGame(game){
+stopAnim();
+currentGame=game;
+gameRunning=true;
+if(game==='brick'){initBrick();canvas.onmousemove=handleBrickMove;canvas.ontouchmove=handleBrickMove;canvas.onclick=null;}
+else if(game==='alien'){initAlien();canvas.onclick=handleAlienClick;canvas.onmousemove=null;canvas.ontouchmove=null;}
+else if(game==='catch'){initCatch();canvas.onmousemove=handleCatchMove;canvas.ontouchmove=handleCatchMove;canvas.onclick=null;}
+else if(game==='puzzle'){initPuzzle();canvas.onclick=handlePuzzleClick;canvas.onmousemove=null;canvas.ontouchmove=null;}
+else if(game==='racing'){initRacing();canvas.onclick=null;canvas.onmousemove=null;canvas.ontouchmove=null;}
+else if(game==='rhythm'){initRhythm();canvas.onclick=handleRhythmClick;canvas.onmousemove=null;canvas.ontouchmove=null;}
+}
+document.querySelectorAll('.game-item').forEach(item=>{item.onclick=()=>{switchGame(item.getAttribute('data-game'));playSound();};});
+document.getElementById('resetGameBtn').onclick=()=>{switchGame(currentGame);playSound();};
+// 赛车左右按钮
+document.getElementById('gameContent').innerHTML+=`<div class="flex" style="justify-content:center; margin-top:8px;"><button class="btn" id="leftBtn" style="display:none;">◀ 左</button><button class="btn" id="rightBtn" style="display:none;">▶ 右</button></div>`;
+document.getElementById('leftBtn').onclick=handleRacingLeft;
+document.getElementById('rightBtn').onclick=handleRacingRight;
+setInterval(()=>{if(currentGame==='racing'){document.getElementById('leftBtn').style.display='inline-block';document.getElementById('rightBtn').style.display='inline-block';}else{document.getElementById('leftBtn').style.display='none';document.getElementById('rightBtn').style.display='none';}},100);
+switchGame('brick');
+
+// ========== B站/维基/百度 ==========
+document.getElementById('searchBiliBtn').onclick=()=>{let kw=document.getElementById('biliKeyword').value;if(kw)document.getElementById('biliIframe').src=`https://search.bilibili.com/all?keyword=${encodeURIComponent(kw)}`;playSound();};
+document.getElementById('biliHomeBtn').onclick=()=>{document.getElementById('biliIframe').src='https://m.bilibili.com/';playSound();};
+document.getElementById('wikiSearchBtn').onclick=()=>{let kw=document.getElementById('wikiKeyword').value;document.getElementById('wikiIframe').src=`https://zh.m.wikipedia.org/wiki/${encodeURIComponent(kw)}`;playSound();};
+document.getElementById('baiduSearchBtn').onclick=()=>{let kw=document.getElementById('baiduKeyword').value;document.getElementById('baiduIframe').src=`https://m.baidu.com/s?word=${encodeURIComponent(kw)}`;playSound();};
+
+// ========== AI对话 ==========
+let chatDiv=document.getElementById('chatMessages');
+function addMsg(s,t,u){let d=document.createElement('div');d.style.margin='4px 0';d.style.textAlign=u?'right':'left';d.style.color=u?'#ffd700':'#fff';d.innerHTML=`<strong>${s}:</strong> ${t}`;chatDiv.appendChild(d);chatDiv.scrollTop=chatDiv.scrollHeight;}
+function smartAI(q){let ql=q.toLowerCase();let m=q.match(/(\d+)\s*([\+\-\*\/x÷])\s*(\d+)/);if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),o=m[2];if(o==='+')return `${a}+${b}=${a+b}`;if(o==='-')return `${a}-${b}=${a-b}`;if(o==='*'||o==='x')return `${a}×${b}=${a*b}`;if(o==='/')return b!==0?`${a}÷${b}=${(a/b).toFixed(2)}`:'除数0';}
+return `关于「${q}」，可问我数学、游戏等！`;}
+document.getElementById('sendChatBtn').onclick=()=>{let inp=document.getElementById('chatInput');let q=inp.value.trim();if(q){addMsg('你',q,true);inp.value='';setTimeout(()=>addMsg('AI',smartAI(q),false),100);playSound();}};
+addMsg('AI','你好！可问数学、游戏攻略',false);
+
+// ========== 翻译 ==========
+document.getElementById('transBtnGo').onclick=async()=>{let t=document.getElementById('transInput').value;let f=document.getElementById('transFrom').value;let to=document.getElementById('transTo').value;if(!t){document.getElementById('transResult').innerHTML='请输入文字';return;}document.getElementById('transResult').innerHTML='翻译中...';try{let url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${f}|${to}`;let r=await fetch(url);let d=await r.json();document.getElementById('transResult').innerHTML=`📝 ${d.responseData.translatedText}`;playSound();}catch(e){document.getElementById('transResult').innerHTML='失败';}};
+
+// ========== 美食 ==========
+const fd={random:['汉堡','披萨','拉面','排骨饭','水饺','寿司','炸鸡','火锅'],breakfast:['豆浆蛋饼','吐司','可颂','燕麦粥'],lunch:['便当','牛肉面','咖喱饭','三明治'],dinner:['火锅','牛排','意大利面','日式定食']};
+document.getElementById('foodRandomBtn').onclick=()=>{let f=fd.random;document.getElementById('foodResult').innerHTML=f[Math.floor(Math.random()*f.length)];playSound();};
+document.getElementById('foodBreakfastBtn').onclick=()=>{let f=fd.breakfast;document.getElementById('foodResult').innerHTML=`🍳 ${f[Math.floor(Math.random()*f.length)]}`;playSound();};
+document.getElementById('foodLunchBtn').onclick=()=>{let f=fd.lunch;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;playSound();};
+document.getElementById('foodDinnerBtn').onclick=()=>{let f=fd.dinner;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;playSound();};
+
+// ========== 设定 ==========
+document.querySelectorAll('[data-theme]').forEach(btn=>{btn.onclick=()=>{let theme=btn.getAttribute('data-theme');document.body.className=document.body.className.split(' ').filter(c=>!c.startsWith('theme-')).join(' ');if(theme!=='default')document.body.classList.add(`theme-${theme}`);playSound();};});
+document.getElementById('darkModeBtn').onclick=()=>{document.body.classList.remove('light');playSound();};
+document.getElementById('lightModeBtn').onclick=()=>{document.body.classList.add('light');playSound();};
+document.getElementById('normalTextBtn').onclick=()=>{document.body.classList.remove('large-text');playSound();};
+document.getElementById('largeTextBtn').onclick=()=>{document.body.classList.add('large-text');playSound();};
+document.getElementById('soundOnBtn').onclick=()=>{soundEnabled=true;document.getElementById('soundStatus').innerHTML='🔊 音效已开启';playSound();};
+document.getElementById('soundOffBtn').onclick=()=>{soundEnabled=false;document.getElementById('soundStatus').innerHTML='🔇 音效已关闭';};
+</script>
+</body>
+</html>
